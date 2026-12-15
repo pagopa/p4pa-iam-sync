@@ -71,7 +71,6 @@ val bouncycastleVersion = "1.87"
 val springWolfAsyncApiVersion = "3.0.0"
 val springWolfUiAsyncApiVersion = "1.21.0"
 val mapStructVersion = "1.6.3"
-val commonsLang3Version = "3.22.0"
 val podamVersion = "8.0.2.RELEASE"
 
 val springCloudDepsVersion = "2026.0.0"
@@ -94,9 +93,7 @@ dependencies {
   implementation("org.springframework.data:spring-data-commons")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
-    exclude(group = "org.apache.commons", module = "commons-lang3")
-  }
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
   implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
@@ -111,7 +108,6 @@ dependencies {
   implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
     exclude(group = "org.xerial.snappy", module = "snappy-java")
   }
-  implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
   implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
