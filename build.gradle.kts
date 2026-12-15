@@ -66,7 +66,7 @@ val micrometerPrometheusVersion = "1.18.0"
 val httpClientVersion = "5.6.6"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
-val lz4JavaVersion = "1.16.0"
+val kafkaClientVersion = "4.4.0"
 val bouncycastleVersion = "1.87"
 val springWolfAsyncApiVersion = "3.0.0"
 val springWolfUiAsyncApiVersion = "1.21.0"
@@ -74,7 +74,7 @@ val mapStructVersion = "1.6.3"
 val commonsLang3Version = "3.22.0"
 val podamVersion = "8.0.2.RELEASE"
 
-val springCloudDepsVersion = "2025.1.3"
+val springCloudDepsVersion = "2026.0.0"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -93,30 +93,32 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-validation")
   implementation("org.springframework.data:spring-data-commons")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
-  implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
-    exclude(group = "org.lz4", module = "lz4-java")
-      exclude(group = "org.xerial.snappy", module = "snappy-java")
-  }
-  implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
     exclude(group = "org.apache.commons", module = "commons-lang3")
   }
-  implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
+  implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
   implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
-    exclude(group = "org.lz4", module = "lz4-java")
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
   implementation("io.github.springwolf:springwolf-ui:$springWolfAsyncApiVersion")
   implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
+  implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
+  implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
+    exclude(group = "org.xerial.snappy", module = "snappy-java")
+  }
+  implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
   implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
   implementation("org.apache.httpcomponents.client5:httpclient5:$httpClientVersion")
   implementation("org.apache.httpcomponents.core5:httpcore5-h2:$httpCoreVersion")
   implementation("org.apache.httpcomponents.core5:httpcore5:$httpCoreVersion")
-  implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
-    exclude(group = "org.lz4", module = "lz4-java")
-  }
+
   implementation("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
 
   // CVE Security dependencies
@@ -250,7 +252,7 @@ var targetEnv = when (Objects.requireNonNullElse(
   else -> "develop"
 }
 
-tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("openApiGenerateP4PAAUTH") {
+tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
   group = "openapi"
   description = "description"
 
