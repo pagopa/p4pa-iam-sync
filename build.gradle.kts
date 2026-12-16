@@ -69,14 +69,13 @@ val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
 val bouncycastleVersion = "1.87"
 val springWolfAsyncApiVersion = "3.0.0"
-val springWolfUiAsyncApiVersion = "1.21.0"
+val springWolfUiAsyncApiVersion = "3.0.0"
 val mapStructVersion = "1.6.3"
 val podamVersion = "8.0.2.RELEASE"
 
 val springCloudDepsVersion = "2026.0.0"
 
 // CVE Security dependencies
-val jackson2DatabindVersion = "2.22.3"
 val snappyJavaVersion = "1.1.10.9"
 val lz4JavaVersion = "1.11.4"
 
@@ -102,7 +101,8 @@ dependencies {
     exclude(group = "org.springframework.boot", module = "spring-boot-dependencies")
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
-  implementation("io.github.springwolf:springwolf-ui:$springWolfAsyncApiVersion")
+  implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")
+  implementation("io.github.springwolf:springwolf-web:$springWolfUiAsyncApiVersion")
   implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
   implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
     exclude(group = "org.apache.kafka", module = "kafka-clients")
@@ -121,7 +121,6 @@ dependencies {
   implementation("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
 
   // CVE Security dependencies
-  implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
   implementation("org.xerial.snappy:snappy-java:$snappyJavaVersion")
   implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
 
