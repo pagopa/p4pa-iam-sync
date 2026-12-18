@@ -281,7 +281,7 @@ tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 }
 
 tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
@@ -314,5 +314,5 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 }
