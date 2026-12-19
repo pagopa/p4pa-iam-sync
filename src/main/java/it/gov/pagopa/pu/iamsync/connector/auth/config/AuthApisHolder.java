@@ -7,10 +7,9 @@ import it.gov.pagopa.pu.auth.generated.ApiClient;
 import it.gov.pagopa.pu.iamsync.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.iamsync.connector.auth.mapper.AuthErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Lazy
